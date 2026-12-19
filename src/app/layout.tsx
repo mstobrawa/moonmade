@@ -4,6 +4,7 @@ import { playfair, montserrat } from "@/app/ui/fonts";
 import { CartProvider } from "./(store)/cart/CartContext";
 import AppShell from "./AppShell";
 import TestRibbon from "./ui/TestRibbon";
+import SnowfallEffect from "./ui/SnowfallEffect";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://moonmade.pl";
@@ -66,7 +67,10 @@ export default function RootLayout({
       >
         <CartProvider>
           <TestRibbon />
-          <AppShell>{children}</AppShell>
+          <AppShell>
+            {children}
+            <SnowfallEffect />
+          </AppShell>
         </CartProvider>
       </body>
     </html>
